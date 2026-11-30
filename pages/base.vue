@@ -2,35 +2,44 @@
     <div>
         <h1 class="uk-heading-small">Default View</h1>
         <p>
-            Quis sed quibusdam quia error modi voluptas non, sint, ducimus
-            cupiditate consequuntur mollitia fugiat molestiae qui rerum adipisci
-            nostrum debitis fugit hic fuga odit vero deleniti quod nobis. Animi
-            perspiciatis molestias vero error veritatis quos ab nulla suscipit
-            itaque consectetur omnis sit repellat ex provident nobis sint fugit
-            dolores, eligendi numquam quas cumque esse labore pariatur.
-            Necessitatibus, hic.
+            The standard way to add online booking to a website: a round button
+            with a label in the bottom corner of every page. A click opens the
+            EasyWeek booking form on top of the page, and the client books
+            without leaving your site. Try the button in the corner of this
+            page.
         </p>
         <BaseCode :code="code" />
     </div>
 </template>
 
 <script>
-import { DEFAULT_WIDGET_COMPANY } from '~/assets/js/constants'
+import { DEFAULT_WIDGET_COMPANY, WIDGET_HOST } from '~/assets/js/constants'
 
 export default {
     name: 'DefaultIntegration',
 
+    head() {
+        return {
+            meta: [
+                {
+                    hid: 'description',
+                    name: 'description',
+                    content:
+                        'Add a floating Book now button to your website with the EasyWeek booking widget: live demo and the code to paste before the closing body tag.'
+                }
+            ]
+        }
+    },
+
     computed: {
         code() {
-            const widgetUrl = process.env.WIDGET_URL
-
             return [
-                `<script src="${widgetUrl}/widget.js"></scr` + 'ipt>',
+                `<script src="${WIDGET_HOST}/widget.js"></scr` + 'ipt>',
                 '<script>',
-                '   new EasyWeekWidget({',
-                `        url: '${widgetUrl}/company-slug',`,
+                '    var ewWidget = new EasyWeekWidget({',
+                `        url: '${WIDGET_HOST}/your-company',`,
                 "        button: { text: 'Book now', showText: true }",
-                '   })',
+                '    })',
                 '</scr' + 'ipt>'
             ].join('\n')
         }
@@ -38,7 +47,7 @@ export default {
 
     mounted() {
         const widget = new window.EasyWeekWidget({
-            url: `${process.env.WIDGET_URL}/${DEFAULT_WIDGET_COMPANY}`,
+            url: `${WIDGET_HOST}/${DEFAULT_WIDGET_COMPANY}`,
             button: { text: 'Book now', showText: true }
         })
 

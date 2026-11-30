@@ -1,3 +1,5 @@
+import { WIDGET_HOST } from './assets/js/constants'
+
 export default {
     ssr: true,
 
@@ -15,7 +17,7 @@ export default {
         title: 'Integration examples',
         titleTemplate: '%s - EasyWeek Widget',
         htmlAttrs: {
-            lang: '',
+            lang: 'en',
             translate: 'no'
         },
         meta: [
@@ -25,6 +27,12 @@ export default {
                 name: 'viewport',
                 content:
                     'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no, shrink-to-fit=no'
+            },
+            {
+                hid: 'description',
+                name: 'description',
+                content:
+                    'Working examples of the EasyWeek online booking widget: a floating Book now button, your own buttons, a booking form inside a page and a full booking page, each with the code to copy.'
             },
             {
                 hid: 'robots',
@@ -64,13 +72,8 @@ export default {
             },
             {
                 hid: 'widget',
-                src: `${process.env.WIDGET_URL}/widget.js`
+                src: `${WIDGET_HOST}/widget.js`
             }
         ]
-    },
-
-    env: {
-        WIDGET_URL: process.env.WIDGET_URL,
-        BOOKING_WIDGET_URL: process.env.BOOKING_WIDGET_URL,
     }
 }

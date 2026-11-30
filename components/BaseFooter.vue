@@ -1,9 +1,9 @@
 <template>
     <div class="uk-section uk-padding-remove-top">
         <div class="uk-container">
-            © 2025 Awescode GmbH -
+            © {{ year }} EasyWeek GmbH -
             <a
-                href="https://easyweek.io/solutions/beauty-salon?utm_source=github&utm_medium=footer&utm_campaign=widget-example"
+                href="https://easyweek.io/business/solutions/beauty-salon?utm_source=github&utm_medium=footer&utm_campaign=widget-example"
                 >Beauty Salon Software</a
             >
             by EasyWeek
@@ -13,6 +13,12 @@
 
 <script>
 export default {
-    name: 'BaseFooter'
+    name: 'BaseFooter',
+
+    computed: {
+        year() {
+            return new Date().getFullYear()
+        }
+    }
 }
 </script>

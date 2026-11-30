@@ -1,18 +1,18 @@
 {
   "name": "widget_integration_examples",
   "version": "0.1.0",
-  "description": "Easyweek widget integration examples",
+  "description": "Working examples of every way to install the EasyWeek online booking widget on a website",
   "main": "index.js",
-  "author": "<illjah@bk.ru>",
+  "author": "EasyWeek (https://easyweek.io/business)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com/easyweek/widget-example-integration.git"
+    "url": "https://github.com/easyweek/widget-example-integration.git"
   },
   "scripts": {
-    "dev:live": "BOOKING_WIDGET_URL=https://booking.easyweek.io WIDGET_URL=https://widget.easyweek.io nuxt",
-    "build": "BOOKING_WIDGET_URL=https://booking.easyweek.io WIDGET_URL=https://widget.easyweek.io nuxt build",
-    "generate": "BOOKING_WIDGET_URL=https://booking.easyweek.io WIDGET_URL=https://widget.easyweek.io nuxt generate",
+    "dev": "nuxt",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
     "start": "nuxt start"
   },
   "devDependencies": {
@@ -29,5 +29,6 @@
   "dependencies": {
     "nuxt": "^2.15.6",
     "prismjs": "^1.23.0"
-  }
+  },
+  "homepage": "https://easyweek-widget-examples.netlify.app"
 }

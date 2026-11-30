@@ -1,6 +1,11 @@
 <template>
     <div>
         <h1 class="uk-heading-small">Use multiple buttons for each service</h1>
+        <p>
+            A booking button next to every service in your price list. Each
+            button opens the booking form straight on its service, so the client
+            skips the service choice. Try the buttons below.
+        </p>
         <ul
             class="
                 uk-list
@@ -32,7 +37,7 @@
                         :data-ew-service="id"
                         class="uk-button uk-button-secondary uk-button-small"
                     >
-                        Order
+                        Book
                     </button>
                 </div>
             </li>
@@ -40,18 +45,22 @@
 
         <BaseCode :code="buttonCode">
             <template #default>
-                <h4>Minimal button markup</h4>
+                <h4>Button markup</h4>
                 <p>
-                    Add <code>data-attributes</code> to action buttons on your
-                    website
+                    Add the <code>data-ew-location</code> and
+                    <code>data-ew-service</code> attributes to the booking
+                    buttons on your page.
                 </p>
             </template>
 
             <template #notice>
                 <small>
-                    <b>Warning!</b> please change <b>location_id</b> and
-                    <b>service_id</b> to your values (you can find it in URL of
-                    service page in EasyWeek widget).
+                    Replace <b>{location_id}</b> and <b>{service_id}</b> with your
+                    own. Both stand in the address of the service page of your
+                    booking form:
+                    <code
+                        >{{ host }}/your-company/{location_id}/{service_id}</code
+                    >.
                 </small>
             </template>
         </BaseCode>
@@ -63,47 +72,59 @@
 <script>
 import {
     DEFAULT_WIDGET_COMPANY,
-    DEFAULT_WIDGET_SERVICES
+    DEFAULT_WIDGET_SERVICES,
+    WIDGET_HOST
 } from '~/assets/js/constants'
 
 export default {
     name: 'MultiButtons',
 
+    head() {
+        return {
+            meta: [
+                {
+                    hid: 'description',
+                    name: 'description',
+                    content:
+                        'A booking button next to every service on your website: each opens the EasyWeek booking form on its own service. Live demo and code.'
+                }
+            ]
+        }
+    },
+
     computed: {
+        host() {
+            return WIDGET_HOST
+        },
+
         buttonCode() {
             return [
                 '<button data-ew-location="{location_id}" data-ew-service="{service_id}">',
-                '   Custom text or service name here...',
+                '    Book',
                 '</button>'
             ].join('\n')
         },
 
         code() {
-            const widgetUrl = process.env.WIDGET_URL
-
             return [
-                `<script src="${widgetUrl}/widget.js"></scr` + 'ipt>',
+                `<script src="${WIDGET_HOST}/widget.js"></scr` + 'ipt>',
                 '<script>',
-                "    document.addEventListener('DOMContentLoaded', function() {",
-                '        var widget = new EasyWeekWidget({',
-                `            url: '${widgetUrl}/company-slug',`,
+                "    document.addEventListener('DOMContentLoaded', function () {",
+                '        var ewWidget = new EasyWeekWidget({',
+                `            url: '${WIDGET_HOST}/your-company',`,
                 '            button: false',
-                '        });',
+                '        })',
                 '',
-                '        function onServiceClick($event) {',
-                "            var button = $event.target.matches('data-ew-service')",
-                '                ? $event.target',
-                "                : $event.target.closest('[data-ew-service]')",
+                "        document.addEventListener('click', function (event) {",
+                "            var button = event.target.closest('[data-ew-service]')",
                 '',
                 '            if (!button) return',
                 '',
-                '            widget.setProduct(',
+                '            ewWidget.setProduct(',
                 "                button.getAttribute('data-ew-service'),",
                 "                button.getAttribute('data-ew-location')",
                 '            )',
-                '        };',
-                '',
-                "        document.addEventListener('click', onServiceClick);",
+                '        })',
                 '    })',
                 '</scr' + 'ipt>'
             ].join('\n')
@@ -112,14 +133,12 @@ export default {
 
     mounted() {
         const widget = new window.EasyWeekWidget({
-            url: `${process.env.WIDGET_URL}/${DEFAULT_WIDGET_COMPANY}`,
-            trigger: '.js-booking-trigger'
+            url: `${WIDGET_HOST}/${DEFAULT_WIDGET_COMPANY}`,
+            button: false
         })
 
-        function onServiceClick($event) {
-            var button = $event.target.matches('data-ew-service')
-                ? $event.target
-                : $event.target.closest('[data-ew-service]')
+        function onServiceClick(event) {
+            const button = event.target.closest('[data-ew-service]')
 
             if (!button) return
 

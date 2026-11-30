@@ -2,42 +2,75 @@
     <div>
         <h1 class="uk-heading-small">Custom Style</h1>
         <p>
-            Quis sed quibusdam quia error modi voluptas non, sint, ducimus
-            cupiditate consequuntur mollitia fugiat molestiae qui rerum adipisci
-            nostrum debitis fugit hic fuga odit vero deleniti quod nobis. Animi
-            perspiciatis molestias vero error veritatis quos ab nulla suscipit
-            itaque consectetur omnis sit repellat ex provident nobis sint fugit
-            dolores, eligendi numquam quas cumque esse labore pariatur.
-            Necessitatibus, hic.
+            Match the widget to your brand. The <code>button</code> options
+            colour the round button, its icon, the label and the label
+            background. The <code>colors</code> option hands your palette to the
+            booking form itself: buttons, text, cards and the page behind them.
+            Open the form from the button in the corner to see both.
         </p>
         <BaseCode :code="code" />
     </div>
 </template>
 
 <script>
-import { DEFAULT_WIDGET_COMPANY } from '~/assets/js/constants'
+import { DEFAULT_WIDGET_COMPANY, WIDGET_HOST } from '~/assets/js/constants'
+
+const BUTTON = {
+    text: 'Make appointment',
+    showText: true,
+    color: '#d9ed92',
+    background: '#168aad',
+    textColor: '#222',
+    textBackground: '#d9ed92'
+}
+
+const COLORS = {
+    primary: '#168aad',
+    onPrimary: '#ffffff',
+    surface: '#ffffff',
+    onSurface: '#222222',
+    background: '#f1f8dc'
+}
 
 export default {
     name: 'CustomIcon',
 
+    head() {
+        return {
+            meta: [
+                {
+                    hid: 'description',
+                    name: 'description',
+                    content:
+                        'Brand colours for the EasyWeek booking widget: style the floating button and pass your palette to the booking form with the colors option.'
+                }
+            ]
+        }
+    },
+
     computed: {
         code() {
-            const widgetUrl = process.env.WIDGET_URL
-
             return [
-                `<script src="${widgetUrl}/widget.js"></scr` + 'ipt>',
+                `<script src="${WIDGET_HOST}/widget.js"></scr` + 'ipt>',
                 '<script>',
-                '   new EasyWeekWidget({',
-                `        url: '${widgetUrl}/company-slug',`,
+                '    var ewWidget = new EasyWeekWidget({',
+                `        url: '${WIDGET_HOST}/your-company',`,
                 '        button: {',
-                "            text: 'Make appointment',",
+                `            text: '${BUTTON.text}',`,
                 '            showText: true,',
-                "            color: '#d9ed92'",
-                "            background: '#168aad',",
-                "            textColor: '#222',",
-                "            textBackground: '#d9ed92'",
+                `            color: '${BUTTON.color}',`,
+                `            background: '${BUTTON.background}',`,
+                `            textColor: '${BUTTON.textColor}',`,
+                `            textBackground: '${BUTTON.textBackground}'`,
+                '        },',
+                '        colors: {',
+                `            primary: '${COLORS.primary}',`,
+                `            onPrimary: '${COLORS.onPrimary}',`,
+                `            surface: '${COLORS.surface}',`,
+                `            onSurface: '${COLORS.onSurface}',`,
+                `            background: '${COLORS.background}'`,
                 '        }',
-                '   })',
+                '    })',
                 '</scr' + 'ipt>'
             ].join('\n')
         }
@@ -45,15 +78,9 @@ export default {
 
     mounted() {
         const widget = new window.EasyWeekWidget({
-            url: `${process.env.WIDGET_URL}/${DEFAULT_WIDGET_COMPANY}`,
-            button: {
-                text: 'Make appointment',
-                showText: true,
-                color: '#d9ed92',
-                background: '#168aad',
-                textColor: '#222',
-                textBackground: '#d9ed92'
-            }
+            url: `${WIDGET_HOST}/${DEFAULT_WIDGET_COMPANY}`,
+            button: BUTTON,
+            colors: COLORS
         })
 
         this.$once('hook:beforeDestroy', () => {
