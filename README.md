@@ -82,7 +82,7 @@ Everything you can pass to `new EasyWeekWidget({ ... })`.
 | `button.textColor` | CSS colour | `'#000'` | The colour of the label text. |
 | `button.textBackground` | CSS colour | `'#fff'` | The background of the label. |
 | `colors` | object | your company style | Your palette for the booking form itself, see below. |
-| `trigger` | string, a CSS selector | none | Your own elements that open the form on click, for example `'.book-now'`. Any element with the class `EWBookingWidgetTrigger` opens it without this option. |
+| `trigger` | string, a CSS selector | none | Your own elements that open the form on click, for example `'.book-now'`. Use a class of your own: `EWBookingWidgetTrigger` is the class of the floating button itself, and an element with it is pinned to the corner of the screen. |
 | `logo` | boolean or string | `true` | The loading screen: `true` shows a spinner, an image address shows your logo, `false` shows nothing. |
 | `logoBackground` | CSS colour | the button background | The background behind your logo on the loading screen. |
 

@@ -48,7 +48,7 @@ Keep the loader, leave out `button` and point `trigger` at the user's elements:
 </script>
 ```
 
-Any element with the class `EWBookingWidgetTrigger` opens the form without the `trigger` option.
+Always use `trigger` with a class of your own. Never give the user's elements the class `EWBookingWidgetTrigger`: it is the class of the floating button itself, and an element with it is pinned to the corner of the screen.
 
 ## Embed block or full page
 

@@ -5,9 +5,10 @@
             Open the booking form from your own elements as well. This
             <a href="#" class="js-booking-trigger">book now link</a> and the
             button below open it, and the floating button stays in the corner.
-            Pass a CSS selector of your elements in <code>trigger</code>. Any
-            element with the class <code>EWBookingWidgetTrigger</code> opens the
-            form even without this option.
+            Pass a CSS selector of your elements in <code>trigger</code>. Use
+            a class of your own, not <code>EWBookingWidgetTrigger</code>: that
+            one belongs to the floating button and pins an element to the
+            corner of the screen.
         </p>
         <p>
             <button class="uk-button uk-button-primary js-booking-trigger">
