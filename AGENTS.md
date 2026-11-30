@@ -67,7 +67,7 @@ For a full page use `style="border: 0; display: block; width: 100%; height: 100v
 - Do not copy the widget's files into the project and do not proxy them: always load `https://booking.easyweek.io/widget.js`.
 - In React, Vue, Next.js, Nuxt, Svelte and other single-page apps: load the script once, create `new window.EasyWeekWidget({...})` when the layout mounts and call `widget.destroy(true)` when it unmounts. Ready React components: https://github.com/easyweek/booking-widget-react
 - WordPress: either the theme's footer, a code snippets plugin, or the plugin https://github.com/easyweek/wordpress-booking-plugin
-- Site builders without file access (Wix, Squarespace, Webflow, Shopify, Framer, Jimdo): use the builder's custom code or embed setting, see the README of this repository.
+- Site builders without file access (Wix, Squarespace, Webflow, Shopify, Framer, Hostinger, IONOS, STRATO, Webnode, one.com, GoDaddy, Square Online, SITE123, Carrd, Google Sites, Jimdo): use the builder's custom code or embed setting, see the table "Website builders" in the README of this repository. Where a builder runs embed blocks in a frame of their own (Wix Embed HTML, GoDaddy HTML section, SITE123 Custom Code page), use that block only for the booking form frame and the every-page setting for the button.
 - To open one service, location, specialist, gift card or membership, use the deeper link formats or the methods `setProduct`, `setBranch`, `setUser`, `setGiftCard`, `setMembership` from the reference.
 - Brand colours: `button` options for the floating button, `colors` (five `#rrggbb` values: `primary`, `onPrimary`, `surface`, `onSurface`, `background`) for the booking form.
 

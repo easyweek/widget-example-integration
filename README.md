@@ -159,20 +159,30 @@ Ready components for React and an example on Next.js: [easyweek/booking-widget-r
 
 ## Website builders
 
-On a site builder you paste the same code into its custom code setting. Use the footer or "before `</body>`" field for the floating button, and an HTML or embed block for a booking form inside one page.
+On a site builder you paste the same code into its custom code setting. Use the setting for every page (footer, end of `<body>` or head) for the floating button, and an HTML or embed block for a booking form inside one page. The steps below follow each builder's own help center.
 
 | Builder | Button on every page | Booking form inside one page | What to know |
 | --- | --- | --- | --- |
 | [WordPress](https://support.easyweek.io/hc/en-us/articles/4420615068945) | Your theme footer, a code snippets plugin, or the [EasyWeek plugin](https://github.com/easyweek/wordpress-booking-plugin) | A Custom HTML block, or the `[easyweek]` shortcode of the plugin | |
-| [Wix](https://support.easyweek.io/hc/en-us/articles/4420615200017) | See our guide: [Adding a widget to Wix](https://support.easyweek.io/hc/en-us/articles/4420615200017) | See the same guide | |
+| [Wix](https://support.wix.com/en/article/embedding-custom-code-on-your-site) | Settings › Custom Code › **+ Add Custom Code**, Add Code to Pages: All pages, Place Code in: **Body - end** | Add Elements › Embed Code › **Embed HTML**, with the frame code | The site must be published with a connected domain. Embed HTML runs inside a frame of its own, so use it for the booking form, not for the button |
 | [Squarespace](https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection) | Pages › Custom Code › Code Injection › **Footer** (7.1); Website Tools › Code Injection (7.0) | A **Code** block with Mode set to **HTML** | Code with scripts and iframes needs the Core plan or higher |
 | [Webflow](https://help.webflow.com/hc/en-us/articles/33961357265299-Custom-code-in-head-and-body-tags) | Site settings › Custom code › **Footer code**, then publish | A **Code Embed** element | Needs a paid site plan or a Core, Growth, Agency or Freelancer workspace; scripts run only on the published site |
 | [Shopify](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/edit-code/edit-theme-code) | Online Store › Themes › … › Edit code › `layout/theme.liquid`, right before `</body>` | Edit theme › Add section or block › **Custom Liquid** | Duplicate the theme before you edit its code; Custom Liquid depends on the theme |
 | [Framer](https://www.framer.com/help/articles/how-to-add-custom-code/) | Site Settings › Custom Code › Add Script, at the end of `<body>`, then publish | An **Embed** component, code in its HTML field | Custom code does not run in the editor canvas, check the published site |
+| [Hostinger Website Builder](https://www.hostinger.com/support/6445594-website-builder-how-to-add-custom-code-to-the-head-head-part-of-a-website-s-code) | More › Integrations › **Custom code**, then update the website. Scripts go to the end of `<body>` by themselves | Add elements › **Embed code** | Custom code shows in preview and on the live site, not in the editor |
+| [IONOS MyWebsite Now](https://www.ionos.com/help/websites-stores/editing-mywebsite-now-content/using-html-and-javascript/) | Settings › **Custom Head Code**, then pick the privacy consent option | Elements › **HTML Module** › Code | With "Consent required" the button appears only after the visitor gives consent. The HTML module is not in every package |
+| [STRATO Homepage-Baukasten](https://www.strato.de/faq/homepage-baukasten/strato-design-service-einbinden-von-google-tracking-code-facebook-pixel/) | Einstellungen › Allgemein › **Tracking-Code**, Einfügen in: HEAD | **HTML-Modul** (SmartWebsite editor) or the **Embed** element | Code shows only in the preview and on the published site |
+| [Webnode](https://www.webnode.com/support/add-html-into-header/) | Settings › Website Settings › **HTML header/footer**, then publish | A section's **+** › **HTML** element | Head code needs the Standard, Profi or Business plan; HTML in the page needs a premium plan. Visible only on the published site |
+| [one.com Website Builder](https://help.one.com/hc/en-us/articles/38061913158289-How-do-I-add-the-Termly-consent-banner-to-my-Website-Builder-site) | More › **Code**, Placement of code: Before closing `</head>`, then Placement › **Apply to all pages** | The same **Code** component with Placement: Normal | The code component is in the Premium and Business + Ecommerce plans |
+| [GoDaddy Websites + Marketing](https://www.godaddy.com/help/add-html-or-custom-code-to-my-site-27252?lang=en) | Not possible: GoDaddy has no code for every page | Add section › **HTML** › Custom Code | The HTML section is a frame of its own: use it for the booking form inside a page |
+| [Square Online](https://squareup.com/help/us/en/article/6957-add-custom-tracking-code-to-your-website) | Settings › **Tracking Tools** › Add new code, placement: End of body, then publish | Edit site › +Add › Section › **Embed code** | The Embed code section is in the Plus and Premium plans |
+| [Weebly](https://squareup.com/help/us/en/article/7338-site-settings-settings-tab) | Settings › SEO › **Footer Code** | An **Embed Code** element › Edit Custom HTML | Some code shows nothing in the editor, check the published site |
+| [SITE123](https://www.site123.com/support/7168957-add-plugins-or-custom-code) | Settings › Plugins › Add New › **Add New Custom Code**, place: Before the closing body tag | A **Custom Code** page | Plugins and custom code need a premium plan. A Custom Code page runs in a frame: use it for the booking form |
+| [Carrd](https://carrd.com/docs/building/embedding-custom-code) | Add Element › **Embed**, Type: Code, Style: Hidden, Location: Body End | The same **Embed** with Style: Inline | Needs Pro Standard or higher; the code runs only on the published site |
 | [Google Sites](https://support.google.com/sites/answer/90569) | No field for code on every page | Insert › Embed › **Embed code**, or a new page of the type Full page embed | Use the booking form inside a page or a full page |
 | [Jimdo Creator](https://support.jimdo-creator.com/hc/en-us/articles/45493786403217-How-do-I-insert-my-own-code) | Menu › Settings › **Edit Head** | Add Element › More elements and Add-ons › **Widget/HTML Element** | The Jimdo Website Builder (sites on `jimdosite.com`) does not accept custom code at all |
 
-The button code also works from `<head>`, so a builder that only has a head field is fine.
+The button code also works from `<head>`, so a builder that only has a head field is fine. For the booking form inside a page use the frame code from [Three ways to show booking](#three-ways-to-show-booking).
 
 
 ## Install it with an AI assistant
@@ -238,7 +248,7 @@ Plans and prices: [easyweek.io/business/pricing](https://easyweek.io/business/pr
 
 ## Questions
 
-**Does it work with WordPress, Wix, Squarespace, Webflow?** Yes, on any site where you can add your own HTML code. In a builder without access to the code use its block for custom HTML or embed code. For WordPress there is also a [plugin](https://github.com/easyweek/wordpress-booking-plugin).
+**Does it work with WordPress, Wix, Squarespace, Webflow, Shopify, Hostinger, IONOS, STRATO, Webnode?** Yes, on any site where you can add your own HTML code, see [Website builders](#website-builders). In a builder without access to the code use its block for custom HTML or embed code. For WordPress there is also a [plugin](https://github.com/easyweek/wordpress-booking-plugin).
 
 **Does it slow my site down?** The loader is one small script. The booking form itself loads when a visitor opens it for the first time.
 
