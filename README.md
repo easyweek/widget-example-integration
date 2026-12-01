@@ -293,6 +293,7 @@ On Node 17 and newer, Nuxt 2 needs `NODE_OPTIONS=--openssl-legacy-provider` for 
 - [easyweek/easyweek-mcp](https://github.com/easyweek/easyweek-mcp): connect EasyWeek to Claude, ChatGPT and Cursor
 - [easyweek/agent-skills](https://github.com/easyweek/agent-skills): skills for Claude Code, Cursor and Codex
 - [EasyWeek for developers](https://developers.easyweek.io): API and webhooks
+- [easyweek/api-documentation](https://github.com/easyweek/api-documentation): OpenAPI file and Postman collection of the API, also in the public [Postman workspace](https://www.postman.com/easyweek-api/easyweek-public-api/overview)
 
 ## License
 
